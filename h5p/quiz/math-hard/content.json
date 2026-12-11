@@ -1,0 +1,128 @@
+{
+  "introPage": {
+    "showIntroPage": false,
+    "startButtonText": "開始",
+    "introduction": ""
+  },
+  "progressType": "dots",
+  "passPercentage": 60,
+  "questions": [
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "subContentId": "ha000001-0000-4000-8000-000000000001",
+      "metadata": { "title": "三位數加法" },
+      "params": {
+        "question": "<p>125 + 278 = ?</p>",
+        "answers": [
+          { "text": "<div>403</div>", "correct": true },
+          { "text": "<div>393</div>", "correct": false },
+          { "text": "<div>413</div>", "correct": false }
+        ],
+        "behaviour": { "enableRetry": false, "enableSolutionsButton": false, "enableCheckButton": true, "type": "single", "singlePoint": true, "randomAnswers": false, "showSolutionsRequiresInput": true, "confirmCheckDialog": false, "confirmRetryDialog": false, "autoCheck": true, "passPercentage": 100, "showScorePoints": true },
+        "UI": { "checkAnswerButton": "檢查", "submitAnswerButton": "送出", "showSolutionButton": "看答案", "tryAgainButton": "再試一次", "tipsLabel": "提示", "scoreBarLabel": "得分 :num / :total", "tipAvailable": "有提示", "feedbackAvailable": "有回饋", "readFeedback": "閱讀回饋", "wrongAnswer": "答錯", "correctAnswer": "答對", "shouldCheck": "應選", "shouldNotCheck": "不應選", "noInput": "請先作答", "a11yCheck": "檢查答案", "a11yShowSolution": "顯示答案", "a11yRetry": "重試" },
+        "overallFeedback": [{ "from": 0, "to": 100 }],
+        "media": { "disableImageZooming": false }
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "subContentId": "ha000002-0000-4000-8000-000000000002",
+      "metadata": { "title": "圖書館借書" },
+      "params": {
+        "question": "<p>圖書館有 600 本故事書，借出 247 本後，還有多少本留在館內？</p>",
+        "answers": [
+          { "text": "<div>353</div>", "correct": true },
+          { "text": "<div>363</div>", "correct": false },
+          { "text": "<div>343</div>", "correct": false }
+        ],
+        "behaviour": { "enableRetry": false, "enableSolutionsButton": false, "enableCheckButton": true, "type": "single", "singlePoint": true, "randomAnswers": false, "showSolutionsRequiresInput": true, "confirmCheckDialog": false, "confirmRetryDialog": false, "autoCheck": true, "passPercentage": 100, "showScorePoints": true },
+        "UI": { "checkAnswerButton": "檢查", "submitAnswerButton": "送出", "showSolutionButton": "看答案", "tryAgainButton": "再試一次", "tipsLabel": "提示", "scoreBarLabel": "得分 :num / :total", "tipAvailable": "有提示", "feedbackAvailable": "有回饋", "readFeedback": "閱讀回饋", "wrongAnswer": "答錯", "correctAnswer": "答對", "shouldCheck": "應選", "shouldNotCheck": "不應選", "noInput": "請先作答", "a11yCheck": "檢查答案", "a11yShowSolution": "顯示答案", "a11yRetry": "重試" },
+        "overallFeedback": [{ "from": 0, "to": 100 }],
+        "media": { "disableImageZooming": false }
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "subContentId": "ha000003-0000-4000-8000-000000000003",
+      "metadata": { "title": "多位數乘法" },
+      "params": {
+        "question": "<p>24 × 7 = ?</p>",
+        "answers": [
+          { "text": "<div>168</div>", "correct": true },
+          { "text": "<div>158</div>", "correct": false },
+          { "text": "<div>178</div>", "correct": false }
+        ],
+        "behaviour": { "enableRetry": false, "enableSolutionsButton": false, "enableCheckButton": true, "type": "single", "singlePoint": true, "randomAnswers": false, "showSolutionsRequiresInput": true, "confirmCheckDialog": false, "confirmRetryDialog": false, "autoCheck": true, "passPercentage": 100, "showScorePoints": true },
+        "UI": { "checkAnswerButton": "檢查", "submitAnswerButton": "送出", "showSolutionButton": "看答案", "tryAgainButton": "再試一次", "tipsLabel": "提示", "scoreBarLabel": "得分 :num / :total", "tipAvailable": "有提示", "feedbackAvailable": "有回饋", "readFeedback": "閱讀回饋", "wrongAnswer": "答錯", "correctAnswer": "答對", "shouldCheck": "應選", "shouldNotCheck": "不應選", "noInput": "請先作答", "a11yCheck": "檢查答案", "a11yShowSolution": "顯示答案", "a11yRetry": "重試" },
+        "overallFeedback": [{ "from": 0, "to": 100 }],
+        "media": { "disableImageZooming": false }
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "subContentId": "ha000004-0000-4000-8000-000000000004",
+      "metadata": { "title": "分配種子包" },
+      "params": {
+        "question": "<p>老師有 144 顆種子，平均裝進 12 個小袋子，每袋有幾顆？</p>",
+        "answers": [
+          { "text": "<div>12</div>", "correct": true },
+          { "text": "<div>11</div>", "correct": false },
+          { "text": "<div>13</div>", "correct": false }
+        ],
+        "behaviour": { "enableRetry": false, "enableSolutionsButton": false, "enableCheckButton": true, "type": "single", "singlePoint": true, "randomAnswers": false, "showSolutionsRequiresInput": true, "confirmCheckDialog": false, "confirmRetryDialog": false, "autoCheck": true, "passPercentage": 100, "showScorePoints": true },
+        "UI": { "checkAnswerButton": "檢查", "submitAnswerButton": "送出", "showSolutionButton": "看答案", "tryAgainButton": "再試一次", "tipsLabel": "提示", "scoreBarLabel": "得分 :num / :total", "tipAvailable": "有提示", "feedbackAvailable": "有回饋", "readFeedback": "閱讀回饋", "wrongAnswer": "答錯", "correctAnswer": "答對", "shouldCheck": "應選", "shouldNotCheck": "不應選", "noInput": "請先作答", "a11yCheck": "檢查答案", "a11yShowSolution": "顯示答案", "a11yRetry": "重試" },
+        "overallFeedback": [{ "from": 0, "to": 100 }],
+        "media": { "disableImageZooming": false }
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "subContentId": "ha000005-0000-4000-8000-000000000005",
+      "metadata": { "title": "兩步驟運算" },
+      "params": {
+        "question": "<p>(36 + 24) ÷ 6 = ?</p>",
+        "answers": [
+          { "text": "<div>10</div>", "correct": true },
+          { "text": "<div>9</div>", "correct": false },
+          { "text": "<div>12</div>", "correct": false }
+        ],
+        "behaviour": { "enableRetry": false, "enableSolutionsButton": false, "enableCheckButton": true, "type": "single", "singlePoint": true, "randomAnswers": false, "showSolutionsRequiresInput": true, "confirmCheckDialog": false, "confirmRetryDialog": false, "autoCheck": true, "passPercentage": 100, "showScorePoints": true },
+        "UI": { "checkAnswerButton": "檢查", "submitAnswerButton": "送出", "showSolutionButton": "看答案", "tryAgainButton": "再試一次", "tipsLabel": "提示", "scoreBarLabel": "得分 :num / :total", "tipAvailable": "有提示", "feedbackAvailable": "有回饋", "readFeedback": "閱讀回饋", "wrongAnswer": "答錯", "correctAnswer": "答對", "shouldCheck": "應選", "shouldNotCheck": "不應選", "noInput": "請先作答", "a11yCheck": "檢查答案", "a11yShowSolution": "顯示答案", "a11yRetry": "重試" },
+        "overallFeedback": [{ "from": 0, "to": 100 }],
+        "media": { "disableImageZooming": false }
+      }
+    }
+  ],
+  "disableBackwardsNavigation": false,
+  "randomQuestions": false,
+  "endGame": {
+    "showResultPage": true,
+    "showSolutionButton": true,
+    "showRetryButton": true,
+    "noResultMessage": "完成",
+    "message": "你的成績：",
+    "overallFeedback": [{ "from": 0, "to": 100, "feedback": "答題完成，看看知識樹長了幾顆蘋果！" }],
+    "solutionButtonText": "看答案",
+    "retryButtonText": "再試一次",
+    "finishButtonText": "完成",
+    "submitButtonText": "送出",
+    "showAnimations": false,
+    "skippable": false,
+    "skipButtonText": "略過"
+  },
+  "override": { "checkButton": true },
+  "texts": {
+    "prevButton": "上一題",
+    "nextButton": "下一題",
+    "finishButton": "完成",
+    "submitButton": "送出",
+    "textualProgress": "第 @current 題，共 @total 題",
+    "jumpToQuestion": "第 %d 題，共 %total 題",
+    "questionLabel": "題目",
+    "readSpeakerProgress": "第 @current 題，共 @total 題",
+    "unansweredText": "未作答",
+    "answeredText": "已作答",
+    "currentQuestionText": "目前題目",
+    "navigationLabel": "題目"
+  }
+}

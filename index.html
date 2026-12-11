@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國小數學知識樹測驗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>國小數學知識樹測驗</h1>
+    <label class="difficulty-control" for="difficulty-select">
+      <span>題庫難度</span>
+      <select id="difficulty-select" aria-label="選擇題庫難度">
+        <option value="easy">簡單</option>
+        <option value="hard">困難</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main id="app">
+  <p class="content-notice">解開生活中的數學任務，讓小樹園長出紅通通的蘋果！</p>
+  <div class="activity-grid">
+    <section id="h5p-area" class="activity-panel" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">作答題目</h2>
+      <div id="h5p-container"></div>
+    </section>
+    <section id="p5-area" class="activity-panel" aria-labelledby="tree-heading">
+      <h2 id="tree-heading">蘋果小樹園</h2>
+      <div id="tree-canvas-holder" aria-label="作答知識樹"></div>
+      <p class="tree-caption">答對：<strong id="apple-count">0</strong> 顆蘋果；答錯：<strong id="leaf-count">0</strong> 片落葉；共 <strong id="tree-answer-count">0</strong> 題</p>
+      <p class="tree-help">答對會長出蘋果，答錯會落下一片葉子。點一下樹讓它搖晃，滑鼠移到蘋果上可查看題目。</p>
+    </section>
+  </div>
+  <section id="results-area" aria-labelledby="results-heading">
+    <div class="results-heading-row">
+      <h2 id="results-heading">作答紀錄</h2>
+      <p id="bridge-status" role="status" aria-live="polite">正在連接 H5P 題組…</p>
+    </div>
+    <div class="record-toolbar">
+      <label for="learner-name">姓名</label>
+      <input id="learner-name" type="text" maxlength="40" autocomplete="name" placeholder="輸入姓名">
+      <div class="record-actions">
+        <button id="export-csv" type="button">匯出 CSV</button>
+        <button id="clear-records" type="button" class="clear-button">清除紀錄</button>
+      </div>
+    </div>
+    <p id="empty-results">完成題目後，作答內容會顯示在這裡。</p>
+    <div class="table-wrap">
+      <table id="answer-table">
+        <thead>
+          <tr>
+            <th scope="col">題號</th>
+            <th scope="col">題目</th>
+            <th scope="col">難度</th>
+            <th scope="col">你的答案</th>
+            <th scope="col">結果</th>
+            <th scope="col">秒數</th>
+            <th scope="col">作答時間</th>
+          </tr>
+        </thead>
+        <tbody id="answer-rows" aria-live="polite"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="lib/p5.min.js"></script>
+<script src="h5p-player/main.bundle.js"></script>
+<script>
+// 使用同一組 H5P 程式庫，依難度讀取不同的 content.json。
+const H5P_PATH = 'h5p/quiz';
+const requestedLevel = new URLSearchParams(window.location.search).get('level');
+const initialDifficulty = requestedLevel === 'hard' ? 'hard' : 'easy';
+document.getElementById('difficulty-select').value = initialDifficulty;
+window.loadH5PContent = async (difficulty) => {
+  const el = document.getElementById('h5p-container');
+  const contentFolder = difficulty === 'hard' ? 'math-hard' : 'math-easy';
+  try {
+    const ok = await fetch(H5P_PATH + '/h5p.json').then(r => r.ok).catch(() => false);
+    if (!ok) { el.innerHTML = '<p class="warn">找不到 ' + H5P_PATH + '/h5p.json：請確認老師的 H5P 內容已放進 h5p 資料夾，並用 Live Server 開啟（不能直接點兩下開檔）。</p>'; return null; }
+    const contentOk = await fetch(H5P_PATH + '/' + contentFolder + '/content.json').then(r => r.ok).catch(() => false);
+    if (!contentOk) { el.innerHTML = '<p class="warn">找不到數學題庫：' + contentFolder + '/content.json</p>'; return null; }
+    el.replaceChildren();
+    await new H5PStandalone.H5P(el, {
+      id: 'math-quiz-' + difficulty,
+      h5pJsonPath: H5P_PATH,
+      contentJsonPath: H5P_PATH + '/' + contentFolder,
+      frameJs: 'h5p-player/frame.bundle.js',
+      frameCss: 'h5p-player/styles/h5p.css'
+    });
+    const iframe = el.querySelector('iframe');
+    if (iframe) {
+      const applyTypography = () => {
+        try {
+          const frameDocument = iframe.contentDocument;
+          if (!frameDocument || !frameDocument.head || frameDocument.getElementById('student-typography')) return;
+          const style = frameDocument.createElement('style');
+          style.id = 'student-typography';
+          const fontUrl = new URL('fonts/jf-openhuninn-2.1.ttf', document.baseURI).href;
+          style.textContent = `
+            @font-face {
+              font-family: "jf-open-huninn";
+              src: url("${fontUrl}") format("truetype");
+              font-style: normal;
+              font-weight: 400;
+              font-display: swap;
+            }
+            html.h5p-iframe .h5p-content {
+              --student-font: "jf-open-huninn", "Comic Sans MS", "Microsoft JhengHei", sans-serif;
+              --h5p-theme-font-name: var(--student-font);
+              font-family: var(--student-font) !important;
+              font-size: 22px !important;
+              line-height: 1.55;
+            }
+            html.h5p-iframe .h5p-content button.h5p-core-button {
+              font-family: var(--student-font) !important;
+            }
+          `;
+          frameDocument.head.appendChild(style);
+        } catch (error) {
+          return;
+        }
+      };
+      applyTypography();
+      iframe.addEventListener('load', applyTypography, { once: true });
+    }
+    return iframe;
+  } catch (e) { el.innerHTML = '<p class="warn">H5P 載入失敗：' + e.message + '</p>'; return null; }
+};
+</script>
+<script src="bridge.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
